@@ -1,0 +1,17 @@
+/* ♡ Hani Phone ♡  by @Hani - Nettie
+ * Aquí solo va el panel de Extensions, el botoncito y el globito de avisos.
+ * El celular tiene su propio estilo en phone.css, separado de tu theme. */
+#hani_phone .hp-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; }
+#hani_phone .hp-row input { width: 90px; flex: none; margin: 0; }
+#hani_phone .hp-tip { display: block; opacity: .8; margin: 2px 0 8px; }
+#hani_phone .menu_button { width: 100%; justify-content: center; margin: 8px 0; box-sizing: border-box; }
+:is(#hani_phone_btn, #extensionsMenuButton[data-hp]) { position: relative; }
+#hani_phone_btn { order: 99; }
+:is(#hani_phone_btn, #extensionsMenuButton)[data-hp]::after {
+    content: attr(data-hp); position: absolute; top: 0; right: -2px; min-width: 15px; height: 15px; padding: 0 3px; box-sizing: border-box;
+    border-radius: 9px; border: 1.5px solid #a77d89; background: #ffd9e5; color: #6b3047; font: 700 9.5px/12px sans-serif; text-align: center;
+}
+#hani_phone_menu[data-hp]::after { content: attr(data-hp); margin-left: auto; padding: 0 7px; border-radius: 9px; background: #ffd9e5; color: #6b3047; font-weight: 700; }
+.hp-buzz { animation: hp-buzz .5s 3; }
+@keyframes hp-buzz { 0%, 100% { rotate: 0deg; } 20%, 60% { rotate: -9deg; } 40%, 80% { rotate: 9deg; } }
+@media (prefers-reduced-motion: reduce) { .hp-buzz { animation: none; } }
